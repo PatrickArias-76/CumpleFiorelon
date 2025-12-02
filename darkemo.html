@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feli Cumplemo</title>
+<style>
+  body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color: #f8f8f2;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex; justify-content: center; align-items: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .container {
+    max-width: 700px;
+    padding: 30px;
+    border: 2px solid #ff79c6;
+    border-radius: 20px;
+    background: rgba(30,30,47,0.95);
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    font-size: clamp(28px, 6vw, 60px);
+    margin-bottom: 20px;
+    color: #ff5555;
+  }
+
+  p {
+    font-size: clamp(16px, 4vw, 22px);
+    margin: 10px 0;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .word {
+    position: absolute;
+    color: #f8f8f2;
+    font-weight: bold;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>¡FELIZ CUMPLE NUB! </h1>
+  <p>Bueno, cvree que termines tu día como una verdadera reina emo, rodeada de tus seres queridos, con tu anime favorito de fondo y muchas risas oscuras 🖤. Que la pases increíble y que disfrutes tu cumplecumple #cercadelos20</p>
+</div>
+
+<script>
+const words = ["Otaku", "Bañate", "Migajera", "Nub", "Pescado", "Aprende a jugar"];
+
+// Función para crear una palabra y dejarla caer verticalmente
+function createFallingWord() {
+  const word = document.createElement('div');
+  word.className = 'word';
+  word.textContent = words[Math.floor(Math.random() * words.length)];
+  const size = 14 + Math.random() * 20;
+  word.style.fontSize = size + 'px';
+  word.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+  word.style.top = '-30px';
+
+  const speedY = 1 + Math.random() * 2;
+
+  document.body.appendChild(word);
+
+  function fall() {
+    let top = parseFloat(word.style.top);
+    top += speedY;
+    if(top > window.innerHeight + 30) { word.remove(); return; }
+    word.style.top = top + 'px';
+    requestAnimationFrame(fall);
+  }
+  fall();
+}
+
+// Crear palabras cada 200ms
+setInterval(createFallingWord, 200);
+</script>
+
+</body>
+</html>

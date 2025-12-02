@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Cumpleaños 🎉</title>
+<style>
+  body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    font-family: sans-serif; overflow: hidden;
+    background: linear-gradient(135deg,#a0e9ff,#fff1b6);
+    position: relative;
+  }
+
+  #emojiRain {
+    position: absolute; width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stage {
+    width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  #balloon {
+    width: 150px; height: 150px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 70px; background: linear-gradient(180deg,#fff8e6,#ffd89b);
+    cursor: pointer; transition: transform .2s;
+    margin-bottom: 40px;
+  }
+
+  #balloon.pop { animation: pop 0.5s forwards; }
+
+  @keyframes pop {
+    0% { transform: scale(1) rotate(0); }
+    50% { transform: scale(1.3) rotate(10deg); }
+    100% { transform: scale(0) rotate(-40deg); opacity: 0; }
+  }
+
+  #photoContainer {
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    gap: 20px; text-align: center; transform: translateY(-10%); width: 100%;
+  }
+
+  #photoContainer h1 { font-size: clamp(28px, 5vw, 48px); color: #072227; margin: 0; }
+
+  #photoContainer img {
+    width: clamp(200px, 40vw, 400px);
+    height: auto; border-radius: 20px; opacity: 0; transform: scale(0.5);
+    transition: all .8s cubic-bezier(.68,-0.55,.27,1.55);
+  }
+
+  #photoContainer.show img { opacity: 1; transform: scale(1); }
+
+  #btnXD {
+    padding: 12px 24px; border: none; border-radius: 12px;
+    background: #ff9f1c; color: white; font-weight: 700; font-size: 18px;
+    cursor: pointer; transform: scale(0); transition: all .5s;
+  }
+
+  #btnXD.show { transform: scale(1); }
+
+  .emoji { position: absolute; pointer-events: none; font-size: 20px;
+    will-change: transform, opacity; text-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+
+  /* Sobres flotantes */
+  .envelope {
+    position: absolute; width: 100px; height: 140px;
+    background: #fff9c4; border: 3px solid #ffd54f;
+    border-radius: 12px; display: flex; justify-content: center; align-items: center;
+    font-size: 24px; cursor: pointer; user-select: none;
+    text-align: center; padding: 10px; z-index:2;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .envelope:hover { transform: scale(1.1) rotate(-5deg); }
+
+  /* Cuadro mensaje troll */
+  .trollMessage {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: white; border-radius: 12px; padding: 20px 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 999; max-width: 300px; text-align: center;
+    display: flex; flex-direction: column; align-items: flex-end;
+  }
+
+  .trollMessage p {
+    font-size: 16px; color: #333; text-align: center; margin: 0 0 10px 0; flex: 1;
+  }
+
+  .closeMsg {
+    background: #ff5c5c; color: white; border: none;
+    border-radius: 50%; width: 25px; height: 25px; cursor: pointer;
+    font-weight: bold; font-size: 14px;
+    display: flex; justify-content: center; align-items: center;
+  }
+</style>
+</head>
+<body>
+
+<div id="emojiRain"></div>
+
+<div class="stage">
+  <div id="balloon">🎈</div>
+  <div id="photoContainer">
+    <h1>¡FELIZ CUMPLEAÑOS! 🎉🎂</h1>
+    <img id="photo" src="img/fiorelon.jpg" alt="Cumpleañera">
+    <button id="btnXD">XD</button>
+  </div>
+</div>
+
+<script>
+const balloon = document.getElementById('balloon');
+const photoContainer = document.getElementById('photoContainer');
+const btnXD = document.getElementById('btnXD');
+const emojiRain = document.getElementById('emojiRain');
+const confettiEmojis = ["🎉","🎊","🎈","🎂","🧁","🎁","✨","🥳","🍰"];
+
+// --- Confeti animado ---
+function createConfettiEmoji(){
+  const e = document.createElement('div');
+  e.className = 'emoji';
+  e.textContent = confettiEmojis[Math.floor(Math.random()*confettiEmojis.length)];
+  const size = 20 + Math.random()*25;
+  e.style.fontSize = size + 'px';
+
+  let x = Math.random() * window.innerWidth;
+  let y = -50;
+  const speedY = 1 + Math.random()*3;
+  const rotationSpeed = (Math.random()*6-3);
+
+  emojiRain.appendChild(e);
+
+  function fall(){
+    y += speedY;
+    if(y > window.innerHeight){ e.remove(); return; }
+    e.style.top = y + 'px';
+    e.style.left = x + 'px';
+    e.style.transform = `rotate(${y*rotationSpeed}deg)`;
+    requestAnimationFrame(fall);
+  }
+  fall();
+}
+function startConfettiRain(){ setInterval(createConfettiEmoji,150); }
+
+// --- Globo ---
+balloon.addEventListener('click', ()=>{
+  balloon.classList.add('pop');
+  setTimeout(()=>{
+    photoContainer.style.display = 'flex';
+    photoContainer.classList.add('show');
+    btnXD.classList.add('show');
+    startConfettiRain();
+  },400);
+});
+
+// --- Botón XD ---
+btnXD.addEventListener('click', ()=>{
+  document.querySelector('.stage').style.display = 'none';
+  createTrollEnvelopeGame();
+});
+
+// --- Minijuego sobres troll ---
+function createTrollEnvelopeGame(){
+  const numEnvelopes = 8;
+  const envelopes = [];
+  const messagesTroll = [
+    "Esta no JAAAA",
+    "Eta no esss",
+    "Nope",
+    "Bañate primero",
+    "Ara araa, no es este",
+    "Gay",
+    "Nadota"
+  ];
+
+  // Elegir 1 sobre correcto
+  const correct = Math.floor(Math.random()*numEnvelopes);
+
+  for(let i=0;i<numEnvelopes;i++){
+    const env = document.createElement('div');
+    env.className = 'envelope';
+    env.textContent = '🎁';
+    document.body.appendChild(env);
+
+    env.style.left = Math.random()*(window.innerWidth-100)+'px';
+    env.style.top = Math.random()*(window.innerHeight-140)+'px';
+
+    env.vx = (Math.random()*2-1)*2;
+    env.vy = (Math.random()*2-1)*2;
+
+    env.addEventListener('click', ()=>{
+      if(i === correct){
+        // ¡Redirige al sobre correcto!
+        window.location.href = 'felicitacion.html';
+      } else {
+        const msg = messagesTroll[i % messagesTroll.length];
+        showTrollMessage(msg);
+      }
+    });
+
+    envelopes.push(env);
+  }
+
+  // Animar sobres flotando
+  function animateEnvelopes(){
+    envelopes.forEach(env=>{
+      let x = parseFloat(env.style.left);
+      let y = parseFloat(env.style.top);
+      x += env.vx; y += env.vy;
+      if(x<0 || x>window.innerWidth-100) env.vx*=-1;
+      if(y<0 || y>window.innerHeight-140) env.vy*=-1;
+      env.style.left = x+'px';
+      env.style.top = y+'px';
+    });
+    requestAnimationFrame(animateEnvelopes);
+  }
+  animateEnvelopes();
+}
+
+// --- Mostrar mensaje troll ---
+function showTrollMessage(msg){
+  const container = document.createElement('div');
+  container.className = 'trollMessage';
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'closeMsg';
+  closeBtn.textContent = 'X';
+  closeBtn.onclick = ()=> container.remove();
+
+  const p = document.createElement('p');
+  p.textContent = msg;
+
+  container.appendChild(closeBtn);
+  container.appendChild(p);
+  document.body.appendChild(container);
+}
+</script>
+
+</body>
+</html>
